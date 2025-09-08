@@ -1,0 +1,92 @@
+
+
+
+@font-face {
+  font-family: Cabin;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//wowdrops.ae/cdn/fonts/cabin/cabin_n4.cefc6494a78f87584a6f312fea532919154f66fe.woff2?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=4524134ac376b4e3d1033e81e7eaa682febf8bd13d3ffee272373c01b27ca810") format("woff2"),
+       url("//wowdrops.ae/cdn/fonts/cabin/cabin_n4.8c16611b00f59d27f4b27ce4328dfe514ce77517.woff?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=5ac34c07c36863de2734e299d2fcb5f3b7843057695f0227b47f356c17a0264d") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_n4.a215e32cfe88cf9d4fdb0f6b32ea5475eb767bb3.woff2?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=6c25aa30bcc862e98b142f8cc14868fc230b161a5bcb6bcb858f38e8466286fe") format("woff2"),
+       url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_n4.c9ac86770f5e7f210c71cfd1bcb751618a1db6b3.woff?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=493a34ac97ae8993e58ca5c10e6ad491c973374e16a7127549b438f86b0bb43e") format("woff");
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_n5.1dcf6d90e6e07fa0b87122fded9cba29d8b75da6.woff2?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=4573e49b9b1270257169a8f2bb6cd1fde85e77b80751927e8bc49044f196ba1b") format("woff2"),
+       url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_n5.6194adf5cb5e12bcfe9c8c39dddf6fc15d07fec4.woff?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=a8b6c97f7fa785958679a413176c2f4d30ef2b7f0b56872ac406f0076873e170") format("woff");
+}
+
+
+
+  @font-face {
+  font-family: Cabin;
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("//wowdrops.ae/cdn/fonts/cabin/cabin_n5.0250ac238cfbbff14d3c16fcc89f227ca95d5c6f.woff2?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=8ddac562877a395e9188ea2f15715aeb5ff2eccfc6a90e2f4ae05cd4ac034472") format("woff2"),
+       url("//wowdrops.ae/cdn/fonts/cabin/cabin_n5.46470cf25a90d766aece73a31a42bfd8ef7a470b.woff?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=6acb72ef21a0bc1b8f38bbf9e4a90436547b1ca25d0b1740b2329bc995a2ad4a") format("woff");
+}
+
+
+
+
+  @font-face {
+  font-family: "Avenir Next";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_n6.dce2bdac497386d21072e6d18a9651d6fab43f93.woff2?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=fac189abc8364a85d605e5014dde1eb428d8fe76b9f4ee76acb38a743227a21e") format("woff2"),
+       url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_n6.9df2d7c06ad4e10b1ac4f0c93cb9f6458139b786.woff?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=1561e41f8f88c8e9ad704725aaae548ae80e7f3f983e539cd5fda14dcf420d60") format("woff");
+}
+
+
+
+
+  @font-face {
+  font-family: "Avenir Next";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_n5.1dcf6d90e6e07fa0b87122fded9cba29d8b75da6.woff2?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=4573e49b9b1270257169a8f2bb6cd1fde85e77b80751927e8bc49044f196ba1b") format("woff2"),
+       url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_n5.6194adf5cb5e12bcfe9c8c39dddf6fc15d07fec4.woff?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=a8b6c97f7fa785958679a413176c2f4d30ef2b7f0b56872ac406f0076873e170") format("woff");
+}
+
+
+
+
+
+
+
+  @font-face {
+  font-family: "Avenir Next";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_i4.dc351b84dcd8bf9d60db95f16c8342c7d73e686a.woff2?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=5661b0e61cdd09955d89e27473903e7436c79e9e3abac726a7bf1070fb1f6853") format("woff2"),
+       url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_i4.5bd452635465b184c6968b218dc6bfb7c2948ceb.woff?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=3e9ddd00491f814463d32298912403be1ed82207bab616aa958d12ff6e0ef76c") format("woff");
+}
+
+
+
+  @font-face {
+  font-family: "Avenir Next";
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+  src: url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_i5.8e301189b68a6dec7c8fb66eacb6a51074644ef5.woff2?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=e07bf81e2aed7883d93eb0e565131ded254eece9db979020062f412f7ca7bb54") format("woff2"),
+       url("//wowdrops.ae/cdn/fonts/avenir_next/avenirnext_i5.da6b1b73909dcc517e094876c58c9110afbaba31.woff?h1=MWIyY2RlLmFjY291bnQubXlzaG9waWZ5LmNvbQ&h2=d293ZHJvcHMuYWU&h3=YWNjb3VudC53b3dkcm9wcy5hZQ&hmac=a64f362fd68caa5db4ea8387ac390ef608f05825161400c76712d2c104bec2cb") format("woff");
+}
+
+

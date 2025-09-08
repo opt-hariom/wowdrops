@@ -1,0 +1,51 @@
+#shopify-section-template--17974932734190__a10438f9-ca0e-4c41-94e6-28cacfb8dc57
+  .index__column.grid__item.slide-item.text-center {
+  flex-wrap: wrap;
+  flex: 0 0 31.9%;
+  justify-content: space-between;
+  border: 1px solid #000;
+  padding: 0;
+}
+#shopify-section-template--17974932734190__a10438f9-ca0e-4c41-94e6-28cacfb8dc57
+  .index__column.grid__item.slide-item
+  .accent-title-large {
+  display: none;
+}
+#shopify-section-template--17974932734190__a10438f9-ca0e-4c41-94e6-28cacfb8dc57 .index__column.grid__item.slide-item {
+  margin: 10px;
+}
+header.theme__header {
+    background: #ddd;
+}
+#shopify-section-template--17974932734190__a10438f9-ca0e-4c41-94e6-28cacfb8dc57 .index__column.grid__item.slide-item:hover {
+    box-shadow: 0 0 5px rgba(0, 0, 0, .5);
+}
+#shopify-section-template--17974932734190__a10438f9-ca0e-4c41-94e6-28cacfb8dc57 .column__image {
+  /* pointer-events: none; */
+}
+.header__desktop__bar__r .buckscc-currency-box {
+    align-items: center;
+    display: flex !important;
+    height: 100%;
+}
+
+@media(max-width:846px){
+    .header__mobile__search {
+      margin: 47px -18px 0 !important;
+      z-index: 9;
+    }
+  div#search-drawer {
+    display: none;
+  }
+}
+
+@media(max-width:425px){
+    .header__mobile__search {
+      margin: 38px -18px 0 !important;
+      z-index: 9;
+    }
+  .header__mobile__left .icon, .header__mobile__right .icon {
+      height: 30px;
+      width: 20px;
+  }
+}

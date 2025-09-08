@@ -1,0 +1,29 @@
+{%- liquid
+  assign locale = localization.language.iso_code
+-%}
+<div id="TabbyPromo"></div>
+<script>
+  (function() {
+    const script = document.createElement('script');
+    script.src = 'https://checkout.tabby.ai/tabby-promo.js';
+    script.async = true;
+    script.onload = () => {
+      const locale = '{{ locale }}';
+
+      new TabbyPromo({
+        selector: '#TabbyPromo',
+        price: '1',
+        locale,
+        installmentsCount: '9',
+        publicKey: 'pk_c821b672-b32b-49a5-890d-f183926129fc', // specify your apiKey it should be a string
+        merchantCode: 'sk_05147d1d-8069-4b06-9977-0b4e6b5548ba', // enum: "default", "ksa", "KW", "BH"
+      }); 
+    };
+    document.body.appendChild(script);
+  })();
+</script>
+<style>
+  #TabbyPromo div:empty, #TabbyDialogContainer div:empty {
+    display: block;
+  }
+</style>
