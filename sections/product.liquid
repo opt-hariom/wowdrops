@@ -207,8 +207,11 @@
                   data-media-select="{{ media.id }}"
                   aria-label="{{ alt_text_parts | first | escape }}"
                   data-image-filter="{{ alt_text_option }}">
-                  <img loading="lazy" class="loading-shimmer"
-                    src="{{ media.preview_image.src | img_url: '114x144', crop: 'center' }}"
+                  <img 
+					data-class="LazyLoad" 
+					src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+					 class="loading-shimmer"
+                    data-src="{{ media.preview_image.src | img_url: '114x144', crop: 'center' }}"
                     alt="{{ alt_text_parts | first | escape }}">
                   {%- if media.media_type == 'model' -%}
                     {% render 'icon-media-model' %}

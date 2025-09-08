@@ -317,6 +317,7 @@
 
 {% capture minimal %}
     <div class="header__mobile__left">
+		
       <button class="header__mobile__button"
         data-drawer-toggle="hamburger"
         aria-label="{{ 'general.accessibility.open_menu' | t }}"
@@ -328,6 +329,19 @@
     </div>
     {{ logos }}
     <div class="header__mobile__right">
+		 {% comment %} {% if section.settings.enable_search %}
+      <div class="header__desktop__button {% if request.path contains routes.search_url %} main-menu--active{% endif %}" {{ text_hover }}>
+        <a href="{{ routes.search_url }}" class="navlink" data-popdown-toggle="search-popdown">
+          {% if section.settings.use_icons %}
+            {{ search_icon }}
+            <span class="visually-hidden">{{ 'general.search.submit' | t }}</span>
+          {% else %}
+            <span class="navtext">{{ 'general.search.submit' | t }}</span>
+          {% endif %}
+        </a>
+      </div>
+    {% endif %}  {% endcomment %}
+{% render 'new-search.liquid' %}
       <a class="header__mobile__button"
        data-drawer-toggle="drawer-cart"
         href="{{ routes.cart_url }}">
@@ -350,8 +364,14 @@
     {%- endunless -%}
   {%- endcapture -%}
 
+
   <div class="header__desktop__buttons{% if section.settings.use_icons %} header__desktop__buttons--icons{% endif %}" {{ text_wrapper }}>
 
+	
+  {% comment %}CURRENCY DROPDOWN STARTS{% endcomment %}
+    <div class='buckscc-currency-box'></div>
+{% comment %}CURRENCY DROPDOWN ENDS{% endcomment %}
+ 
     {%- if shop.customer_accounts_enabled and section.settings.enable_account -%}
       <div class="header__desktop__button {% if request.path contains routes.account_url %} main-menu--active{% endif %}" {{ text_hover }}>
         <a href="{{ routes.account_url }}" class="navlink">
@@ -469,6 +489,9 @@
             {% endfor %}
           {% endif %}
         </div>
+
+		 <a href="#" class="navlink buckss-custom"><div class='buckscc-currency-box'></div> </a>
+
       </div>
     </div>
 

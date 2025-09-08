@@ -339,7 +339,7 @@
                 {%- if block.settings.video_bg != nil -%}
                   <div class="video-autoplay-wrapper">
                     {%- assign video_styles = block.settings.object_position | replace: '-', ' ' | prepend: 'object-position: ' -%}
-                    {{ block.settings.video_bg | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, image_size: '1200x', style: video_styles, data-video-autoplay: '' }}
+                    {{ block.settings.video_bg | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, image_size: '1200x', style: video_styles, data-video-autoplay: '' | replace: 'preload="metadata"', 'preload="none"' | replace: 'autoplay="autoplay"', '' }}
                   </div>
                 {%- else -%}
                   {%- capture srcset -%}

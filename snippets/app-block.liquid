@@ -1,0 +1,55 @@
+<script type="lazyload_js" data-src="https://cdn.shopify.com/extensions/3f6a059e-6a23-43b4-b912-a4c1dbcd5bb3/dondy-whatsapp-chat-marketing-74/assets/ChatBubble.js"></script>
+<link data-href="https://cdn.shopify.com/extensions/3f6a059e-6a23-43b4-b912-a4c1dbcd5bb3/dondy-whatsapp-chat-marketing-74/assets/ChatBubble.css" rel="stylesheet">
+
+<!-- BEGIN app block: shopify://apps/eg-auto-add-to-cart/blocks/app-embed/0f7d4f74-1e89-4820-aec4-6564d7e535d2 -->
+  
+<script type="lazyload_js" data-src="https://cdn.506.io/eg/script.js?shop=1b2cde.myshopify.com"></script>
+  
+<meta id="easygift-shop" itemid="c2hvcF8kXzE3NTU3NTQyMjc=" content='null'>
+
+<script defer>
+  (async function() {
+    try {
+      const blockVersion = "v3"
+      if (blockVersion != "v3") {
+        return 
+      }
+      let metaErrorFlag = false;
+      if (metaErrorFlag) {
+        return
+      }
+      // Parse metafields as JSON
+      const metafields = {};
+      // Process metafields in JavaScript
+      let savedRulesArray = [];
+      for (const [key, value] of Object.entries(metafields)) {
+        if (value) {
+          for (const prop in value) {
+            // avoiding Object.Keys for performance gain -- no need to make an array of keys.
+            savedRulesArray.push(value);
+            break;
+          }
+        }
+      }
+      const metaTag = document.createElement('meta');
+      metaTag.id = 'easygift-rules'; 
+      metaTag.content = JSON.stringify(savedRulesArray);
+      metaTag.setAttribute('itemid', 'cnVsZXNfJF8xNzU1NzU0MjI3');
+  
+      document.head.appendChild(metaTag);
+      } catch (err) {
+        
+      }
+  })();
+</script>
+
+<script type="text/javascript" defer>
+    (function () {
+      try {
+        window.EG_INFO = window.EG_INFO || {};
+        
+      } catch(err) {
+      return
+    }})()
+</script>
+<!-- END app block -->

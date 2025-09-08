@@ -144,33 +144,39 @@
       assign wh_ratio_mobile = wh_ratio | default: image_mobile.aspect_ratio | default: 0.5
       assign wrapper_style = wrapper_style | append: ' --ASPECT-RATIO-MOBILE: ' | append: wh_ratio_mobile | append: ';'
     -%}
-    <picture class="{{ wrapper_classes }}" style="{{ wrapper_style }}">
-      <source media="(min-width: 768px)" sizes="{{ sizes }}" srcset="{{ srcset }}" />
-      <source media="(max-width: 767px)" sizes="{{ sizes }}" srcset="{{ srcset_mobile }}" />
-      {{ image | image_url: width: width_default | image_tag:
-        class: image_classes,
-        alt: alt,
-        srcset: srcset,
-        sizes: sizes,
-        loading: loading,
-        fetchpriority: fetchpriority,
-        style: image_style,
-        id: image_id
-      }}
-    </picture>
+    <div class="{{ wrapper_classes }} parallax_hero_image_parent" style="{{ wrapper_style }}">
+
+      <img
+        data-class="LazyLoad"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+        data-src="{{ image | image_url: width: 1524 }}"
+        data-mob-src="{{ image_mobile | image_url: width: 480 }}"
+        alt="{{ alt }}"
+        class="{{ image_classes }}"
+        id="{{ image_id }}"
+        style="{{ image_style }}"
+        sizes="{{ sizes }}"
+        loading="{{ loading }}"
+        fetchpriority="{{ fetchpriority }}"
+        {% if preload %}rel="preload"{% endif %}
+      />
+      
+    </div>
   {%- else -%}
     <div class="{{ wrapper_classes }}" style="{{ wrapper_style }}">
-      {{ image | image_url: width: width_default | image_tag:
-        class: image_classes,
-        alt: alt,
-        preload: preload,
-        srcset: srcset,
-        sizes: sizes,
-        loading: loading,
-        fetchpriority: fetchpriority,
-        style: image_style,
-        id: image_id
-      }}
+      <img
+         data-class="LazyLoad"
+         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" 
+        data-src="{{ image | image_url: width: width_default }}"
+        alt="{{ alt }}"
+        class="{{ image_classes }}"
+        id="{{ image_id }}"
+        style="{{ image_style }}"
+        sizes="{{ sizes }}"
+        loading="{{ loading }}"
+        fetchpriority="{{ fetchpriority }}"
+        {% if preload %}rel="preload"{% endif %}
+      />
     </div>
   {%- endif -%}
 

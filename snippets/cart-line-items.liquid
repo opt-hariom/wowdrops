@@ -33,7 +33,7 @@
                 {{ image | image_url: width: image_width }}
               {% endcapture %}
 
-              {%- render 'image',
+              {%- render 'image-cart-drawer',
                 img_object: image,
                 wh_ratio: image.aspect_ratio,
                 width: image_width,

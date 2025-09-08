@@ -1,12 +1,13 @@
 {%- liquid
   comment
-    Get each resource's result count
+    Setup counts and helpers
   endcomment
   assign query_count = predictive_search.resources.queries.size
   assign product_count = predictive_search.resources.products.size
   assign collection_count = predictive_search.resources.collections.size
   assign article_count = predictive_search.resources.articles.size
   assign page_count = predictive_search.resources.pages.size
+
   assign collection_counter = 0
   assign total_results_counter = 0
   assign terms = predictive_search.terms
@@ -22,19 +23,18 @@
   {%- for collection in predictive_search.resources.collections -%}
     {%- liquid
       assign skip_current_collection = false
-      for exclude_collection_strict in exclude_collections_strict
-        assign exclude_collection_strict_stripped = exclude_collection_strict | strip
 
-        if exclude_collection_strict_stripped == collection.handle
+      for exclude_collection_strict in exclude_collections_strict
+        assign strict_token = exclude_collection_strict | strip
+        if strict_token != '' and strict_token == collection.handle
           assign skip_current_collection = true
           break
         endif
       endfor
 
       for exclude_collection_contain in exclude_collections_contain
-        assign exclude_collection_contain_stripped = exclude_collection_contain | strip
-
-        if collection.handle contains exclude_collection_contain_stripped
+        assign contain_token = exclude_collection_contain | strip
+        if contain_token != '' and collection.handle contains contain_token
           assign skip_current_collection = true
           break
         endif
@@ -50,12 +50,15 @@
 
     {%- capture collections_markup -%}
       {{ collections_markup }}
-
-      <div class="other__inline animates" style="animation-delay: {{ collection_counter_animate | times: 90 | plus: 10 }}ms;" id="predictive-search-option-collection-{{ collection_counter }}" role="option" aria-selected="false">
+      <li class="other__inline animates"
+          style="animation-delay: {{ collection_counter_animate | times: 90 | plus: 10 }}ms;"
+          id="predictive-search-option-collection-{{ collection_counter }}"
+          role="option"
+          aria-selected="false">
         <p class="other__inline__title">
           <a href="{{ collection.url }}">{{ collection.title }}</a>
         </p>
-      </div>
+      </li>
     {%- endcapture -%}
   {%- endfor -%}
 {%- endif -%}
@@ -64,7 +67,11 @@
 
 {%- if predictive_search.performed -%}
   <div class="wrapper">
-    <span class="predictive-search-status visually-hidden" data-predictive-search-live-region-count-value role="status">
+    <span class="predictive-search-status visually-hidden"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          data-predictive-search-live-region-count-value>
       {%- liquid
         if total_results == 0
           echo 'general.search.no_results' | t: terms: terms
@@ -87,21 +94,30 @@
         endif
       -%}
     </span>
-    <div class="search__results__wrapper" id="predictive-search-results" role="listbox" aria-label="{{ 'general.search.search_for' | t: terms: terms }}">
+
+    <div class="search__results__wrapper"
+         id="predictive-search-results"
+         role="listbox"
+         aria-label="{{ 'general.search.search_for' | t: terms: terms }}"
+         dir="{{ request.locale.direction }}">
       {%- if total_results > 0 -%}
         <div class="search__results__outer">
           <div class="search__results__other">
             {%- if query_count > 0 -%}
               <div class="search__results__other__list">
-                <div class="search__results__heading">
+                <div class="search__results__heading" id="search_query_results_heading">
                   <p class="search__results__title">{{ 'general.search.suggestions' | t }}</p>
                   <span class="badge">{{ query_count }}</span>
                 </div>
 
-                <ul aria-label="{{ 'general.search.suggestions' | t }}" role="group">
+                <ul aria-labelledby="search_query_results_heading" role="group">
                   {%- for query in predictive_search.resources.queries -%}
                     {%- assign total_results_counter = total_results_counter | plus: 1 -%}
-                    <li class="other__inline animates" id="predictive-search-option-query-{{ forloop.index }}" role="option" aria-selected="false" style="animation-delay: {{ total_results_counter | times: 90 | plus: 10 }}ms;">
+                    <li class="other__inline animates"
+                        id="predictive-search-option-query-{{ forloop.index }}"
+                        role="option"
+                        aria-selected="false"
+                        style="animation-delay: {{ total_results_counter | times: 90 | plus: 10 }}ms;">
                       <p class="other__inline__title">
                         <a href="{{ query.url }}">
                           <span>{{ query.styled_text }}</span>
@@ -122,7 +138,9 @@
                   </div>
                 </div>
 
-                <ul aria-label="{{ 'products.general.products' | t }}" class="search__results__products__list">
+                <ul aria-labelledby="search_product_results_heading"
+                    class="search__results__products__list"
+                    role="group">
                   {%- for product in predictive_search.resources.products -%}
                     {%- liquid
                       assign total_results_counter = total_results_counter | plus: 1
@@ -135,14 +153,30 @@
                       if product.available
                         assign sold_out = false
                       endif
+
+                      assign has_range = false
+                      if product.price_min and product.price_max and product.price_min != product.price_max
+                        assign has_range = true
+                      endif
                     -%}
 
-                    <div class="product__inline animates" style="animation-delay: {{ total_results_counter | times: 90 | plus: 10 }}ms;" role="option" aria-selected="false">
+                    <li class="product__inline animates"
+                        style="animation-delay: {{ total_results_counter | times: 90 | plus: 10 }}ms;"
+                        role="option"
+                        aria-selected="false"
+                        id="predictive-search-option-product-{{ forloop.index }}">
                       <a href="{{ product.url }}" class="product__inline__link">
                         {%- if product.featured_image != blank -%}
                           <div role="presentation" class="product__inline__image">
                             {% assign alt = product.title | strip_html %}
-                            {{ product.featured_image | image_url: width: product.featured_image.width | image_tag: class: 'img-aspect-ratio', alt: alt }}
+                            {{ product.featured_image
+                              | image_url: width: 360
+                              | image_tag:
+                                class: 'img-aspect-ratio',
+                                alt: alt,
+                                loading: 'lazy',
+                                widths: '180,240,360,540,720',
+                                sizes: '(max-width: 640px) 33vw, 180px' }}
                           </div>
                         {%- endif -%}
 
@@ -150,12 +184,21 @@
                           <p class="product__inline__title">
                             {{ product.title | strip_html }}
                           </p>
+
                           <p class="product__inline__price">
                             <span class="price{% if on_sale %} on-sale{% endif %}{% if sold_out %} sold-out{% endif %}">
-                              {%- if settings.currency_code_enable -%}
-                                {{ product.price | money_with_currency }}
+                              {%- if has_range -%}
+                                {%- if settings.currency_code_enable -%}
+                                  {{ product.price_min | money_with_currency }} – {{ product.price_max | money_with_currency }}
+                                {%- else -%}
+                                  {{ product.price_min | money }} – {{ product.price_max | money }}
+                                {%- endif -%}
                               {%- else -%}
-                                {{ product.price | money }}
+                                {%- if settings.currency_code_enable -%}
+                                  {{ product.price | money_with_currency }}
+                                {%- else -%}
+                                  {{ product.price | money }}
+                                {%- endif -%}
                               {%- endif -%}
                             </span>
 
@@ -172,11 +215,13 @@
                                   {{ product.compare_at_price | money }}
                                 {%- endif -%}
                               </span>
+                              {%- assign savings = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+                              <span class="badge badge--sale">-{{ savings }}%</span>
                             {% endif %}
                           </p>
                         </div>
                       </a>
-                    </div>
+                    </li>
                   {%- endfor -%}
                 </ul>
               </div>
@@ -191,7 +236,9 @@
                   <span class="badge">{{ collection_counter }}</span>
                 </div>
 
-                <ul aria-label="{{ 'collections.sidebar.collections' | t }}" role="group" class="search__results__collections__list">
+                <ul aria-labelledby="search_collection_results_heading"
+                    role="group"
+                    class="search__results__collections__list">
                   {{ collections_markup }}
                 </ul>
               </div>
@@ -204,10 +251,16 @@
                   <span class="badge">{{ article_count }}</span>
                 </div>
 
-                <ul aria-label="{{ 'blogs.article.articles' | t }}" role="group" class="search__results__articles__list">
+                <ul aria-labelledby="search_article_results_heading"
+                    role="group"
+                    class="search__results__articles__list">
                   {%- for article in predictive_search.resources.articles -%}
                     {%- assign total_results_counter = total_results_counter | plus: 1 -%}
-                    <li class="other__inline animates" style="animation-delay: {{ total_results_counter | times: 90 | plus: 10 }}ms;" id="predictive-search-option-article-{{ forloop.index }}" role="option" aria-selected="false">
+                    <li class="other__inline animates"
+                        style="animation-delay: {{ total_results_counter | times: 90 | plus: 10 }}ms;"
+                        id="predictive-search-option-article-{{ forloop.index }}"
+                        role="option"
+                        aria-selected="false">
                       <p class="other__inline__title">
                         <a href="{{ article.url }}">{{ article.title }}</a>
                       </p>
@@ -224,10 +277,16 @@
                   <span class="badge">{{ page_count }}</span>
                 </div>
 
-                <ul aria-label="{{ 'general.page.pages' | t }}" role="group" class="search__results__articles__list">
+                <ul aria-labelledby="search_page_results_heading"
+                    role="group"
+                    class="search__results__articles__list">
                   {%- for page in predictive_search.resources.pages -%}
                     {%- assign total_results_counter = total_results_counter | plus: 1 -%}
-                    <li class="other__inline animates" style="animation-delay: {{ total_results_counter | times: 90 | plus: 10 }}ms;" id="predictive-search-option-page-{{ forloop.index }}" role="option" aria-selected="false">
+                    <li class="other__inline animates"
+                        style="animation-delay: {{ total_results_counter | times: 90 | plus: 10 }}ms;"
+                        id="predictive-search-option-page-{{ forloop.index }}"
+                        role="option"
+                        aria-selected="false">
                       <p class="other__inline__title">
                         <a href="{{ page.url }}">{{ page.title }}</a>
                       </p>
@@ -250,15 +309,13 @@
       {%- endif -%}
 
       <div class="search__results__actions">
-        <button
-          class="btn btn--outline search__results__btn !flex items-center flex-nowrap gap-r2 whitespace-normal max-w-full"
-          tabindex="-1"
-          role="option"
-          aria-selected="false"
-        >
-          <span class="line-clamp-1 text-ellipsis" data-predictive-search-search-for-text>{{ 'general.search.search_for' | t: terms: terms }}</span>
+        <a class="btn btn--outline search__results__btn !flex items-center flex-nowrap gap-r2 whitespace-normal max-w-full"
+           href="{{ routes.search_url }}?q={{ terms | url_encode }}&type=product,page,article,collection">
+          <span class="line-clamp-1 text-ellipsis" data-predictive-search-search-for-text>
+            {{ 'general.search.search_for' | t: terms: terms }}
+          </span>
           <span class="accent-size-5 [&>svg]:inline-block rtl:-scale-x-100">{%- render 'icon-core-chevron-right' -%}</span>
-        </button>
+        </a>
       </div>
     </div>
   </div>

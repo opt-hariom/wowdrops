@@ -1,4 +1,5 @@
 <!doctype html>
+
 {% capture rtl_codes %},ar,arc,ckb,dv,fa,ha,he,khw,ks,ps,sd,ur,uz_AF,yi,{% endcapture %}
 {% assign is_code_separator = request.locale.iso_code | append: ',' | prepend: ',' %}
 {% assign is_rtl =  nil %}
@@ -9,7 +10,10 @@
 
 {%- assign title_override = false -%}
 {%- assign default_description = false -%}
+
 <head>
+ {%- render 'header_file' -%}
+
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -26,12 +30,15 @@
   {%- assign font_body_family = settings.font_body_family | font_url -%}
   {%- assign font_heading_family = settings.font_heading_family | font_url -%}
   {%- assign font_accent_family = settings.font_accent_family | font_url -%}
+
   {%- if font_body_family != blank -%}
       <link rel="preload" href="{{ font_body_family }}" as="font" type="font/woff2" crossorigin>
   {%- endif -%}
+
   {%- if font_heading_family != blank -%}
     <link rel="preload" href="{{ font_heading_family }}" as="font" type="font/woff2" crossorigin>
   {%- endif -%}
+
   {%- if font_accent_family != blank -%}
       <link rel="preload" href="{{ font_accent_family }}" as="font" type="font/woff2" crossorigin>
   {%- endif -%}
@@ -61,6 +68,7 @@
       &ndash; {{ shop.name }}
     {%- endunless -%}
   {% endcapture %}
+
   <title>
     {{ seo_title }}
   </title>
@@ -83,7 +91,6 @@
 
   <script>
     document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
-
     {% if settings.animations_scroll_enable %}
       document.documentElement.classList.add('aos-initialized');
     {%- endif -%}
@@ -170,7 +177,6 @@
     document.documentElement.style.setProperty('--one-half', `${windowInnerHeight * 0.5}px`);
     document.documentElement.style.setProperty('--one-third', `${windowInnerHeight * 0.33}px`);
     document.documentElement.style.setProperty('--one-fifth', `${windowInnerHeight * 0.2}px`);
-
     window.isRTL = document.documentElement.getAttribute('dir') === 'rtl';
   </script>
 
@@ -179,42 +185,52 @@
   {%- endif -%}
 
   <!-- Theme Javascript ============================================================== -->
-  <script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script>
-  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
 
-  <script>
-    (function () {
-      function onPageShowEvents() {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(initCartEvent, { timeout: 500 })
-        } else {
-          initCartEvent()
-        }
-        function initCartEvent(){
-          window.fetch(window.theme.routes.cart + '.js')
-          .then((response) => {
-            if(!response.ok){
-              throw {status: response.statusText};
+  <!-- Load critical theme JS normally (do NOT lazy these) -->
+  <script src="{{ 'vendor.js' | asset_url }}" defer></script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+  <!-- Keep app/content_for_header lazy conversion and run it at DOMContentLoaded -->
+  {% if request.design_mode or template contains 'cart' or template contains 'checkout' %}
+    {{ content_for_header }}
+  {% else %}
+    {% capture content_for_header2 %}{{ content_for_header }}{% endcapture %}
+    {{ content_for_header2
+      | replace: ' defer="defer" ', ' type="lazyload_js" '
+      | replace: " src=", " data-src="
+      | replace: "DOMContentLoaded", "appco-DOMContentLoaded"
+      | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('appco-DOMContentLoaded', asyncLoad, false);"
+      | replace: "addEventListener('load', prefetchAssets);", "addEventListener('appco-DOMContentLoaded', prefetchAssets);"
+      | replace: "<script type='text/javascript'", "<script type='lazyload_js'"
+    }}
+    <script>var trekkie=[];trekkie.integrations=!0;window.BOOMR={},window.BOOMR.version=true;</script>
+
+    <!-- Converter: upgrades all lazyload_js scripts on DOMContentLoaded -->
+    <script>
+      (function() {
+        function runLazyScripts() {
+          var list = document.querySelectorAll('script[type="lazyload_js"]');
+          list.forEach(function(s) {
+            var n = document.createElement('script');
+            for (var i = 0; i < s.attributes.length; i++) {
+              var a = s.attributes[i];
+              if (a.name === 'type' || a.name === 'data-src') continue;
+              n.setAttribute(a.name, a.value);
             }
-            return response.json();
-          })
-          .then((response) => {
-            document.dispatchEvent(new CustomEvent('theme:cart:change', {
-              detail: {
-                cart: response,
-              },
-              bubbles: true,
-            }));
-            return response;
-          })
-          .catch((e) => {
-            console.error(e);
+            if (s.dataset && s.dataset.src) n.src = s.dataset.src;
+            n.defer = n.defer || true;
+            s.parentNode.replaceChild(n, s);
           });
+          window.dispatchEvent(new Event('appco-DOMContentLoaded'));
         }
-      };
-      window.onpageshow = onPageShowEvents;
-    })();
-  </script>
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', runLazyScripts);
+        } else {
+          runLazyScripts();
+        }
+      })();
+    </script>
+  {% endif %}
 
   <script type="text/javascript">
     if (window.MSInputMethodContext && document.documentMode) {
@@ -222,15 +238,13 @@
       var polyfill = document.createElement("script");
       polyfill.defer = true;
       polyfill.src = "{{ 'ie11.js' | asset_url }}";
-
       scripts.parentNode.insertBefore(polyfill, scripts);
     }
   </script>
 
-  <!-- Shopify app scripts =========================================================== -->
-  {{ content_for_header }}
+  {%- render 'app-block' -%}
+  {% render 'custom-css' %}
 </head>
-
 
 <body id="{{ page_title | handle }}" class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }} {{ settings.default_background }}{% if customer %} customer-logged-in{% endif %}">
 
@@ -248,19 +262,45 @@
   <div class="search--popdown">
     {% render 'search-predictive', version: 'search-popdown' %}
   </div>
-
   <div data-modal-container></div>
 
   {%- comment -%}
-    In order to use your custom javascript file at assets/custom.js
-    just cut and paste this next line outside this comment.
+    To use assets/custom.js, move the next line outside this comment.
     <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
   {%- endcomment -%}
 
-  <!-- Paste popup code or third party scripts below this comment line ============== -->
+  <!-- Third-party scripts area ===================================================== -->
 
+  <!-- Autoplay visible videos soon after DOM is ready -->
+  <script>
+    setTimeout(function() {
+      var lazyVideos = document.querySelectorAll("video");
+      lazyVideos.forEach(function(lazyVid) {
+        try {
+          lazyVid.load();
+          lazyVid.muted = true;
+          var p = lazyVid.play();
+          if (p && typeof p.catch === 'function') { p.catch(function(){}); }
+        } catch(e) {}
+      });
+    }, 0);
+  </script>
 
-  <!-- And above this comment line ================================================== -->
+  <script>
+    var site_nav_link_burger = true;
+    document.addEventListener("DOMContentLoaded", function() {
+      var icon_menu = document.querySelector(".header__mobile__button");
+      if (!icon_menu) return;
+      icon_menu.addEventListener("click", function(event) {
+        if(site_nav_link_burger) {
+          event.preventDefault();
+          site_nav_link_burger = false;
+        }
+      });
+    });
+  </script>
 
+  {%- render 'footer_file' -%}
+  {%- render 'footer-app-block' -%}
 </body>
 </html>
